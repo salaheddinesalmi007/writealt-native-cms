@@ -1,0 +1,16 @@
+{
+  "name": "@writealt/sanity-plugin-writealt",
+  "version": "0.1.0",
+  "description": "WriteAlt bulk alt text for existing Sanity Studio image fields.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./sanity/index.d.mts", "import": "./sanity/index.mjs" },
+    "./relay": { "types": "./sanity/relay.d.mts", "import": "./sanity/relay.mjs" },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": { "sanity": "^4.0.0 || ^5.0.0 || ^6.0.0", "react": "^19.0.0" },
+  "optionalDependencies": { "sharp": "0.35.5" },
+  "files": ["sanity/*.mjs", "sanity/*.mts", "shared", "README.md", "LICENSE"]
+}

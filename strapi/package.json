@@ -1,0 +1,17 @@
+{
+  "name": "@writealt/strapi-plugin-writealt",
+  "version": "0.1.0",
+  "description": "Native bulk alt text for the Strapi 5 Media Library.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "strapi": { "kind": "plugin", "name": "writealt-cms", "displayName": "WriteAlt", "description": "Bulk image alt text" },
+  "exports": {
+    "./strapi-admin": { "import": "./strapi/admin.mjs", "default": "./strapi/admin.mjs" },
+    "./strapi-server": { "require": "./strapi/server.cjs", "import": "./strapi/server.cjs", "default": "./strapi/server.cjs" },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": { "@strapi/strapi": "^5.0.0", "react": "^18.0.0" },
+  "dependencies": { "sharp": "0.35.5", "lucide-react": "^0.468.0" },
+  "files": ["strapi/*.mjs", "strapi/*.cjs", "shared", "README.md", "LICENSE"]
+}

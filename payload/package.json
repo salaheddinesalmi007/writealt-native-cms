@@ -1,0 +1,16 @@
+{
+  "name": "@writealt/payload-plugin-writealt",
+  "version": "0.1.0",
+  "description": "Bulk alt text and optional image compression for Payload 3.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./payload/index.d.mts", "import": "./payload/index.mjs" },
+    "./admin": "./payload/admin.mjs",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": { "payload": "^3.0.0", "@payloadcms/ui": "^3.0.0", "react": "^19.0.0" },
+  "dependencies": { "sharp": "0.35.5" },
+  "files": ["payload/*.mjs", "payload/*.mts", "shared", "README.md", "LICENSE"]
+}
