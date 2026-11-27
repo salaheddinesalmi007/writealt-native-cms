@@ -1,6 +1,6 @@
 # WriteAlt for Strapi 5
 
-Install the local npm tarball from the Strapi project root with `npm install /path/to/writealt-strapi-plugin-writealt-0.1.0.tgz`. Strapi 5 on Node 22 or later is required.
+Install from the Strapi project root with `npm install @writealt/strapi-plugin-writealt`. Strapi 5 on Node 22 or later is required.
 
 Merge the plugin into `config/plugins.ts` or `config/plugins.js`:
 

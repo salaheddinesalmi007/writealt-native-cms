@@ -1,6 +1,6 @@
 # WriteAlt for Sanity Studio
 
-Install the local npm tarball: `npm install /path/to/writealt-sanity-plugin-writealt-0.1.0.tgz`. In `sanity.config.ts`, add the tool alongside your existing plugins:
+Install from the Studio project root with `npm install @writealt/sanity-plugin-writealt`. In `sanity.config.ts`, add the tool alongside your existing plugins:
 
 ```ts
 import { writeAlt } from '@writealt/sanity-plugin-writealt'

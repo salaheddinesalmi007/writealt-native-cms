@@ -1,6 +1,6 @@
 # WriteAlt for Payload 3
 
-Install the local npm tarball from the existing Payload project: `npm install /path/to/writealt-payload-plugin-writealt-0.1.0.tgz`. Add the plugin to `payload.config.ts`:
+Install from the Payload project root with `npm install @writealt/payload-plugin-writealt`. Add the plugin to `payload.config.ts`:
 
 ```ts
 import { writeAlt } from '@writealt/payload-plugin-writealt'
