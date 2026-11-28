@@ -1,6 +1,26 @@
 # WriteAlt for Sanity Studio
 
-Install from the Studio project root with `npm install @writealt/sanity-plugin-writealt`. In `sanity.config.ts`, add the tool alongside your existing plugins:
+**Find and fill missing image alt text across Sanity drafts.** WriteAlt adds a Studio tool where editors can see images alongside their document titles, select the images they want to work on, and save descriptions to existing image fields.
+
+## What you can do
+
+- **Find gaps across configured content types.** Review images from existing drafts and filter for missing descriptions on the current page.
+- **Generate for one image or a batch.** Choose a language, writing style, and optional keywords. Fill only missing descriptions, or explicitly regenerate an existing one.
+- **Review before publishing.** WriteAlt saves to the configured alt field on the current draft. It doesn't publish documents, create drafts, replace images, or change asset references.
+
+### Example: review blog post hero images
+
+Map the blog post's hero image field, open **WriteAlt** in Studio, and choose **Missing alt**. Select the draft images you want to update and choose **Generate for selected**. Review the descriptions in the drafts before publishing through your normal editorial workflow.
+
+## Install and configure
+
+The package declares support for **Sanity Studio 4, 5, and 6** with **React 19**. Use a Node.js version supported by your Studio and the package (Node.js 22.12+ for Studio 6). Installation is free. Generation requires a WriteAlt API key, uses account credits, and needs an authenticated server route on the same origin as Studio. A standalone static Studio cannot generate descriptions with this release.
+
+```sh
+npm install @writealt/sanity-plugin-writealt
+```
+
+In `sanity.config.ts`, add the tool to your existing plugins:
 
 ```ts
 import { writeAlt } from '@writealt/sanity-plugin-writealt'
@@ -14,11 +34,11 @@ plugins: [
 ]
 ```
 
-Map one existing top-level image field per document type. Its text field must already be defined on the image object and be editable. The tool lists existing drafts and their image placements by document title. WriteAlt writes only the nested alt field with the current draft revision. It does not auto-publish, create drafts, upload replacement assets, or modify image references.
+Map one existing top-level image field per document type. The image object must already define an editable string field for alt text. The document must already have a draft and the editor must have permission to update it. Your frontend still needs to render the configured alt field.
 
-## Generation relay
+### Set up the generation route
 
-Static Studio can display images, but cannot generate until its configured relay is available. The WriteAlt API currently returns an authentication error to cross-origin browser preflights. For a Studio embedded on an existing Next.js or compatible Node host, use a same-origin authenticated route. This is not another WriteAlt hosting service. For example, in `app/api/writealt-sanity/route.ts`:
+For a Studio hosted with an existing Next.js app or compatible Node server, add a server route on the same origin as Studio. For example, in `app/api/writealt-sanity/route.ts`:
 
 ```ts
 import { createWriteAltStudioRelay } from '@writealt/sanity-plugin-writealt/relay'
@@ -33,4 +53,10 @@ export const POST = createWriteAltStudioRelay({
 })
 ```
 
-`editorCanUseWriteAlt` is your own site's server-side permission check, returning true only for a logged-in, authorized editor. Do not return true for everyone or expose the relay on an unauthenticated site. Set `WRITEALT_API_KEY` on that existing host; never use a `SANITY_STUDIO_` or browser-exposed variable for the key. The relay refuses cross-origin requests and constructs asset requests only for the configured project's public Sanity CDN images. Hosted static Studio without a compatible relay can omit `relayPath` and run the panel read-only. Validate the app in a real Studio before submitting to the Exchange.
+Implement `editorCanUseWriteAlt` using your site's server-side session and permission checks. It must return true only for logged-in, authorized editors. Set `WRITEALT_API_KEY` on the host, never in a browser-exposed `SANITY_STUDIO_` variable. The route accepts only the configured origin and public Sanity CDN assets from the configured project and dataset. For static Studio without a compatible route, omit `relayPath` to browse images without generation.
+
+## Data and support
+
+Your server route sends image bytes and writing preferences to the WriteAlt API. The plugin saves descriptions through your signed-in Sanity editor session.
+
+[npm package](https://www.npmjs.com/package/@writealt/sanity-plugin-writealt) | [Privacy policy](https://writealt.com/terms-privacy-policy) | [Contact support](mailto:support@writealt.com)
